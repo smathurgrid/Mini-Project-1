@@ -136,8 +136,8 @@
     
 
 
-    <h1>The Efficiency Gap</h1>
-    <div class="subtitle">Decoding Market Volatility and Underdog Resilience in the 2005/06 Premier League</div>
+    <h1>Beating the House: How Underdogs Broke the Betting Market in the 2005/06 Premier League</h1>
+    <div class="subtitle">Decoding why favorites fail and how underdogs consistently outperform expectations</div>
 
     <!-- ADDED: Executive Summary -->
     <div class="highlight-box">
@@ -181,6 +181,57 @@
 
         <div class="caption">Figure 1: Market Reliability showing the 41.8% rate at which favorites failed to win.</div>
     </div>
+    <p>
+    This pattern raises an important question: if favorites fail so often, what exactly do
+    underdog teams do differently? To answer this, we compare how favorites and underdogs
+    accumulate points over a season and identify the key factors that separate their
+    performance.
+    </p>
+
+    <h2>Why Underdogs Outperform Expectations: The Key Differences from Favorites</h2>
+
+            <p>
+        The repeated failure of favorites is not driven by random upsets or isolated performances.
+        A closer comparison between favorites and underdogs reveals clear differences in how these
+        teams generate value over a season. These differences represent the core factors that
+        separate underdogs from favorites in the betting market.
+        </p>
+
+        <h3>Differential Factor 1: Home Advantage Has a Disproportionate Impact on Underdogs</h3>
+
+        <p>
+        While home advantage exists for all teams, its impact is significantly stronger for
+        underdogs than for favorites. Underdogs earn a much larger share of their total points
+        when playing at home, whereas favorites show relatively stable performance regardless of
+        venue.
+        </p>
+
+        <p>
+        This suggests that contextual factors such as crowd support, reduced pressure, and familiar
+        playing conditions disproportionately benefit underdogs. These effects are often
+        underestimated in betting models, creating opportunities for underdog teams to outperform
+        expectations.
+        </p>
+
+        <h3>Differential Factor 2: Underdogs Accumulate Points by Avoiding Losses, Not by Winning</h3>
+
+        <p>
+        A second major difference lies in how points are accumulated. Favorites primarily justify
+        their odds through outright wins. Underdogs, however, generate a substantial portion of
+        their points through draws rather than victories.
+        </p>
+
+        <p>
+        Instead of attempting to dominate stronger opponents, successful underdogs focus on
+        defensive discipline and game management. In practice, <strong>refusing to lose</strong>
+        consistently proves more valuable than chasing unlikely wins.
+        </p>
+        <p>
+        These structural differences explain why certain teams are able to consistently outperform
+        market expectations. The next section highlights which clubs were most effective at
+        exploiting these factors during the 2005/06 season.
+        </p>
+
 
     <h2>The Answer: Identifying the Giant Slayers</h2>
     <p>This market error isn't random. Some teams are simply better at performing when the pressure is off and they are expected to lose. Our data identifies <span class="bold">West Ham United</span> as the ultimate disruptor, earning a league-high <span class="bold">29 points</span> as an underdog. They were followed closely by <span class="bold">Middlesbrough (28)</span> and <span class="bold">Wigan (28)</span>.</p>
@@ -224,8 +275,13 @@
         </div>
     </div>
 
-    <h2>The Strategy: How the House is Broken</h2>
-    <p>The data reveals that upsets aren't always about miracle wins; they are about defensive toughness. Most favorites are "broken" by a <span class="bold">Strategic Draw</span>. Underdogs win by simply refusing to lose.</p>
+    <h2>The Underdog Playbook: How Underdog Teams Win Matches</h2>
+
+   <p>
+    The data shows that underdog success is not driven by luck or one-off performances, but by
+    a repeatable and disciplined strategic approach. Rather than attempting to outplay stronger
+    teams, underdogs optimize for outcomes that the betting market tends to undervalue.
+    </p>
 
     <!-- ADDED: Actionable Strategy -->
     <div class="highlight-box">
@@ -256,6 +312,14 @@
         <p class="bold">3. Expect the Unexpected:</p>
         <p>With nearly a <span class="bold">40% prediction error rate</span>, betting odds should never be used as a single decision input.</p>
     </div>
+   <h2>Methodology & Reproducibility</h2>
+<ul>
+    <li>Match-level Premier League data was cleaned and prepared using Python (Pandas).</li>
+    <li>Favorites and underdogs were classified using pre-match betting odds.</li>
+    <li>Team-level metrics were aggregated from individual match outcomes.</li>
+    <li>Cleaned datasets were exported as CSV files and visualized using Plotly.</li>
+</ul>
+
 
     <!-- ADDED: Limitations -->
     <h2>Limitations</h2>
@@ -277,11 +341,17 @@
         type: 'pie',
         hole: 0.45
     }];
-
     var layout = {
-        margin: { t: 20, b: 20 },
-        showlegend: true
-    };
+    margin: { t: 20, b: 20 },
+    showlegend: true,
+    annotations: [{
+        text: "Favorites fail in<br><b>~4 of every 10 matches</b>",
+        x: 0.5,
+        y: 0.5,
+        font: { size: 14 },
+        showarrow: false
+    }]
+};
 
     Plotly.newPlot('figure1', data, layout, {responsive: true});
     </script>
